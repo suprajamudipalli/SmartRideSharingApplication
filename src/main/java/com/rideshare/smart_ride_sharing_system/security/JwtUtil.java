@@ -2,31 +2,34 @@ package com.rideshare.smart_ride_sharing_system.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+
+import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import javax.crypto.SecretKey;
+import java.util.function.Function;
+
 import com.rideshare.smart_ride_sharing_system.model.User;
 
 @Component
 public class JwtUtil {
 
-    private final String SECRET_KEY = "mysecretkeythatislongenoughforhs256algorithm"; // keep it safe!
+    // Inject the secret key from application.properties
+    @Value("${jwt.secret}")
+    private String secretKeyString;
 
+    // Convert the secret key string to a SecretKey object
     private SecretKey getSigningKey() {
-        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+        return Keys.hmacShaKeyFor(secretKeyString.getBytes());
     }
 
-    // Generate token
+    // Generate JWT token with user info and role claim
     public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("id", user.getId());
-        claims.put("name", user.getName());
-        claims.put("email", user.getEmail());
-        claims.put("phone", user.getPhone());
         claims.put("role", user.getRole());
-
+        claims.put("id", user.getId());
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(user.getEmail())
@@ -36,49 +39,39 @@ public class JwtUtil {
                 .compact();
     }
 
-    // Extract username
+    // Extract username (email) from token
     public String extractUsername(String token) {
+        return extractClaim(token, Claims::getSubject);
+    }
+
+    // Extract expiration date from token
+    public Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
+    }
+
+    // Extract any claim using a claims resolver function
+    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
+        final Claims claims = extractAllClaims(token);
+        return claimsResolver.apply(claims);
+    }
+
+    // Parse the token and extract all claims
+    private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
                 .build()
                 .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
+                .getBody();
     }
 
-    // Extract role
-    public String extractRole(String token) {
-        return (String) Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody()
-                .get("role");
-    }
-
-    // Extract userId
-    public Long extractUserId(String token) {
-        return ((Number) Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody()
-                .get("id")).longValue();
-    }
-
-    // Validate token
-    public boolean validateToken(String token, String username) {
-        String tokenUsername = extractUsername(token);
-        return (tokenUsername.equals(username) && !isTokenExpired(token));
-    }
-
+    // Check if the token has expired
     private boolean isTokenExpired(String token) {
-        Date expiration = Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody()
-                .getExpiration();
-        return expiration.before(new Date());
+        return extractExpiration(token).before(new Date());
+    }
+
+    // Validate token by checking username and expiration
+    public boolean validateToken(String token, User user) {
+        final String username = extractUsername(token);
+        return (username.equals(user.getEmail()) && !isTokenExpired(token));
     }
 }

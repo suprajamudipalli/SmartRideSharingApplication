@@ -29,6 +29,10 @@ public class Ride {
     @JsonProperty("driverId")
     private Long driverId;
 
+    @Transient
+    @JsonProperty("vehicleType")
+    private String vehicleType;
+
     @ManyToOne
     @JoinColumn(name = "driver_id")
     @JsonIgnore
@@ -68,4 +72,7 @@ public class Ride {
 
     public User getDriver() { return driver; }
     public void setDriver(User driver) { this.driver = driver; }
+
+    public String getVehicleType() { return vehicleType; }
+    public void setVehicleType(String vehicleType) { this.vehicleType = vehicleType; }
 }

@@ -15,7 +15,7 @@ public interface RideRepository extends JpaRepository<Ride, Long> {
     List<Ride> findBySourceAndDestinationAndDatetimeAfter(String source, String destination, LocalDateTime datetime);
 
     // Search with filters
-    @Query("SELECT r FROM Ride r WHERE r.source = :source AND r.destination = :destination AND r.datetime > :datetime " +
+    @Query("SELECT r FROM Ride r LEFT JOIN FETCH r.driver WHERE r.source = :source AND r.destination = :destination AND r.datetime > :datetime " +
            "AND (:priceMin IS NULL OR r.price >= :priceMin) AND (:priceMax IS NULL OR r.price <= :priceMax) " +
            "AND (:vehicleType IS NULL OR r.driver.vehicleType = :vehicleType) " +
            "AND (:ratingMin IS NULL OR r.driver.rating >= :ratingMin)")
@@ -26,6 +26,6 @@ public interface RideRepository extends JpaRepository<Ride, Long> {
 
     List<Ride> findByDriver_Id(Long driverId);
 
-    @Query("SELECT r FROM Ride r WHERE r.availableSeats > 0")
+    @Query("SELECT r FROM Ride r WHERE r.availableSeats > 0 AND r.datetime > CURRENT_TIMESTAMP")
     List<Ride> findAvailableRides();
 }

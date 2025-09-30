@@ -1,7 +1,6 @@
 package com.rideshare.smart_ride_sharing_system.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -17,16 +16,12 @@ public class User {
     private String phone;
     private String password;
     private String role;        // "DRIVER" or "PASSENGER"
-    private boolean verified;
+    private boolean verified;   // Set to true by default now (no OTP needed)
 
     // Driver-specific fields
     private String vehicleType;
     private String vehicleModel;
     private double rating; // Driver rating
-
-    // OTP fields
-    private String otp;
-    private LocalDateTime otpExpiry;
 
     public User() {}
 
@@ -70,11 +65,4 @@ public class User {
 
     public double getRating() { return rating; }
     public void setRating(double rating) { this.rating = rating; }
-
-    // OTP getters and setters
-    public String getOtp() { return otp; }
-    public void setOtp(String otp) { this.otp = otp; }
-
-    public LocalDateTime getOtpExpiry() { return otpExpiry; }
-    public void setOtpExpiry(LocalDateTime otpExpiry) { this.otpExpiry = otpExpiry; }
 }

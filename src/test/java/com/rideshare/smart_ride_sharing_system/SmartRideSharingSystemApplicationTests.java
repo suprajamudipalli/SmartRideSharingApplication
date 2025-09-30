@@ -1,7 +1,7 @@
 package com.rideshare.smart_ride_sharing_system;
 
-import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.Test; // Keep this import
 
 @SpringBootTest
 class SmartRideSharingSystemApplicationTests {

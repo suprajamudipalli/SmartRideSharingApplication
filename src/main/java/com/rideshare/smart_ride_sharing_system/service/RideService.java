@@ -22,7 +22,9 @@ public class RideService {
         if (ride.getDriverId() != null) {
             Optional<User> driverOpt = userService.getUserById(ride.getDriverId());
             if (driverOpt.isPresent()) {
-                ride.setDriver(driverOpt.get());
+                User driver = driverOpt.get();
+                ride.setDriver(driver);
+                ride.setVehicleType(driver.getVehicleType());
             } else {
                 throw new RuntimeException("Driver not found");
             }
@@ -44,7 +46,13 @@ public class RideService {
 
     public List<Ride> searchRidesWithFilters(String source, String destination, LocalDateTime datetime,
                                              Double priceMin, Double priceMax, String vehicleType, Double ratingMin) {
-        return rideRepository.searchRides(source, destination, datetime, priceMin, priceMax, vehicleType, ratingMin);
+        List<Ride> rides = rideRepository.searchRides(source, destination, datetime, priceMin, priceMax, vehicleType, ratingMin);
+        for (Ride ride : rides) {
+            if (ride.getDriver() != null) {
+                ride.setVehicleType(ride.getDriver().getVehicleType());
+            }
+        }
+        return rides;
     }
 
     public Ride saveRide(Ride ride) {
@@ -56,7 +64,14 @@ public class RideService {
     }
 
     public List<Ride> getAvailableRides() {
-        return rideRepository.findAvailableRides();
+        List<Ride> rides = rideRepository.findAvailableRides();
+        System.out.println("Available rides found: " + rides.size());
+        for (Ride ride : rides) {
+            if (ride.getDriver() != null) {
+                ride.setVehicleType(ride.getDriver().getVehicleType());
+            }
+        }
+        return rides;
     }
 
     // Add other methods: update, delete
