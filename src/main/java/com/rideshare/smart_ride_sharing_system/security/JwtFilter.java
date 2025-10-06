@@ -42,14 +42,15 @@ public class JwtFilter extends OncePerRequestFilter {
         // Debug logging for filter
         System.out.println("JwtFilter: Incoming request URI: " + request.getRequestURI());
 
-        // Skip JWT filter for OPTIONS requests (CORS preflight)
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             filterChain.doFilter(request, response);
             return;
         }
 
         // Skip JWT filter for public endpoints
-        if (request.getRequestURI().equals("/auth/register") || request.getRequestURI().equals("/auth/login")) {
+        if (request.getRequestURI().equals("/auth/register") || 
+            request.getRequestURI().equals("/auth/login") ||
+            request.getRequestURI().equals("/rides/available")) {
             System.out.println("JwtFilter: Skipping JWT check for public endpoint: " + request.getRequestURI());
             filterChain.doFilter(request, response);
             return;

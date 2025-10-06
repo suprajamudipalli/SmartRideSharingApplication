@@ -18,7 +18,18 @@ public class BookingController {
     // ✅ Create Booking
     @PostMapping("/create")
     public ResponseEntity<Booking> createBooking(@RequestBody Booking booking) {
-        return ResponseEntity.ok(bookingService.createBooking(booking));
+        System.out.println("Creating booking:");
+        System.out.println("  Ride ID: " + booking.getRideId());
+        System.out.println("  Passenger ID: " + booking.getPassengerId());
+        System.out.println("  Seats: " + booking.getSeatsBooked());
+        System.out.println("  Passenger Name: " + booking.getPassengerName());
+        System.out.println("  Passenger Email: " + booking.getPassengerEmail());
+        System.out.println("  Passenger Phone: " + booking.getPassengerPhone());
+        System.out.println("  Pickup Location: " + booking.getPickupLocation());
+        
+        Booking created = bookingService.createBooking(booking);
+        System.out.println("Booking created with ID: " + created.getId());
+        return ResponseEntity.ok(created);
     }
 
     // ✅ Get all bookings

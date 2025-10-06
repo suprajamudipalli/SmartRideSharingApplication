@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "rides")
@@ -16,14 +15,34 @@ public class Ride {
     private Long id;
 
     @JsonProperty("origin")
+    @Column(name = "source")
     private String source;
+    
+    @Column(name = "destination")
     private String destination;
 
     @JsonProperty("departureTime")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    @Column(name = "datetime")
     private LocalDateTime datetime;
+    
+    @Column(name = "available_seats")
     private int availableSeats;
+    
+    @Column(name = "price")
     private double price;
+
+    @Column(name = "distance_km")
+    private Double distanceKm;
+
+    @Column(name = "duration_minutes")
+    private Double durationMinutes;
+
+    @Column(name = "base_fare")
+    private Double baseFare;
+
+    @Column(name = "per_km_rate")
+    private Double perKmRate;
 
     @Transient
     @JsonProperty("driverId")
@@ -52,12 +71,14 @@ public class Ride {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
+    @JsonProperty("origin")
     public String getSource() { return source; }
     public void setSource(String source) { this.source = source; }
 
     public String getDestination() { return destination; }
     public void setDestination(String destination) { this.destination = destination; }
 
+    @JsonProperty("departureTime")
     public LocalDateTime getDatetime() { return datetime; }
     public void setDatetime(LocalDateTime datetime) { this.datetime = datetime; }
 
@@ -67,7 +88,12 @@ public class Ride {
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
 
-    public Long getDriverId() { return driverId; }
+    @JsonProperty("driverId")
+    public Long getDriverId() { 
+        if (driverId != null) return driverId;
+        if (driver != null) return driver.getId();
+        return null;
+    }
     public void setDriverId(Long driverId) { this.driverId = driverId; }
 
     public User getDriver() { return driver; }
@@ -75,4 +101,16 @@ public class Ride {
 
     public String getVehicleType() { return vehicleType; }
     public void setVehicleType(String vehicleType) { this.vehicleType = vehicleType; }
+
+    public Double getDistanceKm() { return distanceKm; }
+    public void setDistanceKm(Double distanceKm) { this.distanceKm = distanceKm; }
+
+    public Double getDurationMinutes() { return durationMinutes; }
+    public void setDurationMinutes(Double durationMinutes) { this.durationMinutes = durationMinutes; }
+
+    public Double getBaseFare() { return baseFare; }
+    public void setBaseFare(Double baseFare) { this.baseFare = baseFare; }
+
+    public Double getPerKmRate() { return perKmRate; }
+    public void setPerKmRate(Double perKmRate) { this.perKmRate = perKmRate; }
 }

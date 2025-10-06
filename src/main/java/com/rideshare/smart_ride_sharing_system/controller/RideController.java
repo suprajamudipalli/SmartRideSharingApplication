@@ -29,13 +29,18 @@ public class RideController {
     public ResponseEntity<Ride> createRide(@RequestBody Ride ride) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String email = auth.getName();
+        System.out.println("Creating ride for user: " + email);
         Optional<User> userOpt = userService.getUserByEmail(email);
         if (userOpt.isPresent()) {
-            ride.setDriverId(userOpt.get().getId());
+            User driver = userOpt.get();
+            ride.setDriverId(driver.getId());
+            System.out.println("Driver ID: " + driver.getId() + ", Name: " + driver.getName());
         } else {
             throw new RuntimeException("User not found");
         }
-        return ResponseEntity.ok(rideService.createRide(ride));
+        Ride createdRide = rideService.createRide(ride);
+        System.out.println("Ride created successfully with ID: " + createdRide.getId());
+        return ResponseEntity.ok(createdRide);
     }
 
     // ✅ Get all rides

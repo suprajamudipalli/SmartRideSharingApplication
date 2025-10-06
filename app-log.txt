@@ -1,0 +1,1165 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-10-05T21:20:08.217+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] c.r.s.SmartRideSharingSystemApplication  : Starting SmartRideSharingSystemApplication v0.0.1-SNAPSHOT using Java 25 with PID 18620 (C:\Users\MUDIPALLI SUPRAJA\Downloads\smart-ride-sharing-system\smart-ride-sharing-system\target\smart-ride-sharing-system-0.0.1-SNAPSHOT.jar started by MUDIPALLI SUPRAJA in C:\Users\MUDIPALLI SUPRAJA\Downloads\smart-ride-sharing-system\smart-ride-sharing-system)
+2025-10-05T21:20:08.223+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] c.r.s.SmartRideSharingSystemApplication  : No active profile set, falling back to 1 default profile: "default"
+2025-10-05T21:20:13.496+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-05T21:20:13.837+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 319 ms. Found 5 JPA repository interfaces.
+2025-10-05T21:20:15.285+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-05T21:20:15.321+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-05T21:20:15.322+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2025-10-05T21:20:15.388+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-05T21:20:15.389+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6689 ms
+2025-10-05T21:20:15.851+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-05T21:20:15.991+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-10-05T21:20:16.139+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-05T21:20:18.015+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-05T21:20:18.089+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-05T21:20:19.160+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@55c03e4
+2025-10-05T21:20:19.170+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-05T21:20:19.308+05:30  WARN 18620 --- [smart-ride-sharing-system] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-05T21:20:19.339+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.43
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-05T21:20:22.050+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-05T21:20:22.279+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-05T21:20:25.334+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-05T21:20:33.582+05:30  WARN 18620 --- [smart-ride-sharing-system] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-05T21:20:34.409+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2025-10-05T21:20:35.585+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-05T21:20:35.657+05:30  INFO 18620 --- [smart-ride-sharing-system] [           main] c.r.s.SmartRideSharingSystemApplication  : Started SmartRideSharingSystemApplication in 28.959 seconds (process running for 34.971)
+Initializing sample data...
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Data initialization complete!
+Hibernate: 
+    select
+        count(*) 
+    from
+        users u1_0
+Total users: 19
+Hibernate: 
+    select
+        count(*) 
+    from
+        rides r1_0
+Total rides: 14
+2025-10-05T21:26:08.640+05:30  INFO 18620 --- [smart-ride-sharing-system] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-05T21:26:08.647+05:30  INFO 18620 --- [smart-ride-sharing-system] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-05T21:26:08.669+05:30  INFO 18620 --- [smart-ride-sharing-system] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 21 ms
+JwtFilter: Incoming request URI: /auth/otp/login
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    update
+        users 
+    set
+        is_active=?,
+        created_at=?,
+        email=?,
+        email_verified_at=?,
+        last_login=?,
+        name=?,
+        password=?,
+        phone=?,
+        rating=?,
+        role=?,
+        vehicle_model=?,
+        vehicle_type=?,
+        verified=? 
+    where
+        id=?
+? Login successful for: sathya123@yopmail.com
+JwtFilter: Incoming request URI: /rides/driver/36
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+JwtFilter: Incoming request URI: /rides/driver/36
+JwtFilter: Incoming request URI: /bookings/driver/36
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /bookings/driver/36
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /rides/driver/36
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+JwtFilter: Incoming request URI: /bookings/driver/36
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /auth/otp/register/initiate
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.phone=?
+Hibernate: 
+    select
+        pr1_0.id,
+        pr1_0.created_at,
+        pr1_0.email,
+        pr1_0.expires_at,
+        pr1_0.full_name,
+        pr1_0.is_verified,
+        pr1_0.otp_attempts,
+        pr1_0.otp_hash,
+        pr1_0.password_hash,
+        pr1_0.phone,
+        pr1_0.user_type,
+        pr1_0.vehicle_model,
+        pr1_0.vehicle_type 
+    from
+        pending_registrations pr1_0 
+    where
+        pr1_0.email=?
+Hibernate: 
+    insert 
+    into
+        pending_registrations
+        (created_at, email, expires_at, full_name, is_verified, otp_attempts, otp_hash, password_hash, phone, user_type, vehicle_model, vehicle_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+? OTP email sent successfully to: nandhu76@yopmail.com
+? OTP sent to: nandhu76@yopmail.com (OTP: 569977)
+? Registration initiated for: nandhu76@yopmail.com
+JwtFilter: Incoming request URI: /auth/otp/register/verify
+Hibernate: 
+    select
+        pr1_0.id,
+        pr1_0.created_at,
+        pr1_0.email,
+        pr1_0.expires_at,
+        pr1_0.full_name,
+        pr1_0.is_verified,
+        pr1_0.otp_attempts,
+        pr1_0.otp_hash,
+        pr1_0.password_hash,
+        pr1_0.phone,
+        pr1_0.user_type,
+        pr1_0.vehicle_model,
+        pr1_0.vehicle_type 
+    from
+        pending_registrations pr1_0 
+    where
+        pr1_0.email=? 
+        and not(pr1_0.is_verified)
+Hibernate: 
+    insert 
+    into
+        users
+        (is_active, created_at, email, email_verified_at, last_login, name, password, phone, rating, role, vehicle_model, vehicle_type, verified) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+? Welcome email sent successfully to: nandhu76@yopmail.com
+? Account created successfully for: nandhu76@yopmail.com
+Hibernate: 
+    delete 
+    from
+        pending_registrations 
+    where
+        id=?
+? Registration completed for: nandhu76@yopmail.com
+JwtFilter: Incoming request URI: /rides/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+JwtFilter: Incoming request URI: /rides/driver/37
+JwtFilter: Incoming request URI: /bookings/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /bookings/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /rides/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+JwtFilter: Incoming request URI: /rides/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source 
+    from
+        rides r1_0 
+    left join
+        users d1_0 
+            on d1_0.id=r1_0.driver_id 
+    where
+        d1_0.id=?
+JwtFilter: Incoming request URI: /bookings/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?
+JwtFilter: Incoming request URI: /bookings/driver/37
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.is_active,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.email_verified_at,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.rating,
+        u1_0.role,
+        u1_0.vehicle_model,
+        u1_0.vehicle_type,
+        u1_0.verified 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_time,
+        b1_0.completed_time,
+        b1_0.feedback,
+        b1_0.passenger_id,
+        b1_0.passenger_email,
+        b1_0.passenger_name,
+        b1_0.passenger_phone,
+        b1_0.pickup_location,
+        b1_0.rating,
+        r1_0.id,
+        r1_0.available_seats,
+        r1_0.base_fare,
+        r1_0.datetime,
+        r1_0.destination,
+        r1_0.distance_km,
+        r1_0.driver_id,
+        r1_0.duration_minutes,
+        r1_0.per_km_rate,
+        r1_0.price,
+        r1_0.source,
+        b1_0.seats_booked,
+        b1_0.status 
+    from
+        bookings b1_0 
+    join
+        rides r1_0 
+            on r1_0.id=b1_0.ride_id 
+    where
+        r1_0.driver_id=?

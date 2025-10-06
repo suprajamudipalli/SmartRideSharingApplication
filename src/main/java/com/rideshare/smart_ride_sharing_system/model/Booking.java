@@ -38,9 +38,17 @@ public class Booking {
     private String feedback;
     private LocalDateTime completedTime;
 
+    @Column(name = "passenger_name")
     private String passengerName;
+    
+    @Column(name = "passenger_email")
     private String passengerEmail;
+    
+    @Column(name = "passenger_phone")
     private String passengerPhone;
+    
+    @Column(name = "pickup_location")
+    private String pickupLocation;
 
     public Booking() {}
 
@@ -55,13 +63,23 @@ public class Booking {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Long getPassengerId() { return passengerId; }
+    @JsonProperty("passengerId")
+    public Long getPassengerId() { 
+        if (passengerId != null) return passengerId;
+        if (passenger != null) return passenger.getId();
+        return null;
+    }
     public void setPassengerId(Long passengerId) { this.passengerId = passengerId; }
 
     public User getPassenger() { return passenger; }
     public void setPassenger(User passenger) { this.passenger = passenger; }
 
-    public Long getRideId() { return rideId; }
+    @JsonProperty("rideId")
+    public Long getRideId() { 
+        if (rideId != null) return rideId;
+        if (ride != null) return ride.getId();
+        return null;
+    }
     public void setRideId(Long rideId) { this.rideId = rideId; }
 
     public Ride getRide() { return ride; }
@@ -93,4 +111,7 @@ public class Booking {
 
     public String getPassengerPhone() { return passengerPhone; }
     public void setPassengerPhone(String passengerPhone) { this.passengerPhone = passengerPhone; }
+
+    public String getPickupLocation() { return pickupLocation; }
+    public void setPickupLocation(String pickupLocation) { this.pickupLocation = pickupLocation; }
 }

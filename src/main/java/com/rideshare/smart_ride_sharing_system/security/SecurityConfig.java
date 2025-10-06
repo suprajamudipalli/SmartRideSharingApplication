@@ -12,7 +12,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 
 @Configuration
 @EnableWebSecurity
@@ -37,14 +41,38 @@ public class SecurityConfig {
     }
 
     @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://localhost:3001"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        configuration.setAllowedHeaders(Arrays.asList("*"));
+        configuration.setAllowCredentials(true);
+        configuration.setExposedHeaders(Arrays.asList("Authorization"));
+        configuration.setMaxAge(3600L);
+        
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
+
+    @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
-            .cors(cors -> cors.disable()) // Disable CORS here since it's handled by GlobalCorsConfig
-                .authorizeHttpRequests(authz -> authz
-                    .requestMatchers("/auth/register", "/auth/login").permitAll() // allow register/login explicitly
-                    .requestMatchers("/rides/create").hasRole("DRIVER") // allow ride creation for DRIVER role
-                    .anyRequest().authenticated()
-                )
+        http
+            .csrf(csrf -> csrf.disable())
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .authorizeHttpRequests(authz -> authz
+                .requestMatchers("/auth/register", "/auth/login").permitAll()
+                .requestMatchers("/auth/otp/**").permitAll() // Allow OTP authentication endpoints
+                .requestMatchers("/ws/**").permitAll() // Allow WebSocket connections
+                .requestMatchers("/api/realtime/**").permitAll() // Allow real-time endpoints
+                .requestMatchers("/h2-console/**").permitAll() // Allow H2 console access
+                .requestMatchers("/diagnostic/**").permitAll() // Allow diagnostic endpoints
+                .requestMatchers("/rides/available").permitAll() // Allow unauthenticated access to available rides
+                .requestMatchers("/api/fare/**").permitAll() // Allow fare calculation endpoints
+                .requestMatchers("/rides/create").hasRole("DRIVER")
+                .anyRequest().authenticated()
+            )
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin())) // Allow H2 console frames
             .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
